@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon: #00ff41;
+            --bg: #0a0a0a;
+            --panel: #0f0f0f;
+            --panel-soft: #121212;
+            --text: #e0e0e0;
+            --muted: #8d8d8d;
+            --border: #00ff4133;
+            --upper: #4fc3f7;
+            --lower: #e0e0e0;
+            --number: #ffd54f;
+            --special: #ff7043;
+            --weak: #e53935;
+            --medium: #fb8c00;
+            --strong: #43a047;
+            --very-strong: #00ff41;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "JetBrains Mono", monospace;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, #0d1a12 0%, transparent 45%),
+                        radial-gradient(circle at top right, #0d141a 0%, transparent 45%),
+                        repeating-linear-gradient(90deg, rgba(0, 255, 65, 0.03) 0, rgba(0, 255, 65, 0.03) 1px, transparent 1px, transparent 18px),
+                        var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 16px;
+        }
+
+        .card {
+            width: min(920px, 95vw);
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.92) 0%, rgba(8, 8, 8, 0.98) 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.15);
+            padding: 28px;
+            animation: rise 0.6s ease-out;
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .title {
+            font-size: 1.6rem;
+            letter-spacing: 3px;
+            color: var(--neon);
+            text-shadow: 0 0 12px rgba(0, 255, 65, 0.7);
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .tab {
+            background: transparent;
+            border: 1px solid rgba(0, 255, 65, 0.2);
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: 0.2s ease;
+        }
+
+        .tab.active {
+            background: rgba(0, 255, 65, 0.15);
+            border-color: rgba(0, 255, 65, 0.5);
+            color: var(--neon);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.25);
+        }
+
+        .display {
+            margin-bottom: 14px;
+        }
+
+        .password-box {
+            position: relative;
+            background: #050505;
+            border: 1px solid rgba(0, 255, 65, 0.4);
+            border-radius: 12px;
+            padding: 18px 70px 18px 18px;
+            min-height: 84px;
+            cursor: pointer;
+            box-shadow: inset 0 0 18px rgba(0, 255, 65, 0.15);
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .password-box:hover {
+            box-shadow: inset 0 0 26px rgba(0, 255, 65, 0.25);
+        }
+
+        .password-box.error {
+            border-color: rgba(229, 57, 53, 0.8);
+            color: var(--weak);
+            box-shadow: inset 0 0 18px rgba(229, 57, 53, 0.2);
+        }
+
+        .password-box.scramble {
+            animation: scramble 0.25s ease-in-out;
+        }
+
+        @keyframes scramble {
+            0% { opacity: 1; }
+            50% { opacity: 0.25; }
+            100% { opacity: 1; }
+        }
+
+        .password-text {
+            font-size: 1.05rem;
+            word-break: break-all;
+            line-height: 1.4;
+        }
+
+        .char.upper { color: var(--upper); }
+        .char.lower { color: var(--lower); }
+        .char.number { color: var(--number); }
+        .char.special { color: var(--special); }
+
+        .display-actions {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(0, 255, 65, 0.12);
+            border: 1px solid rgba(0, 255, 65, 0.4);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: 0.2s ease;
+            color: var(--neon);
+        }
+
+        .icon-btn:hover {
+            background: rgba(0, 255, 65, 0.2);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.35);
+        }
+
+        .icon-btn svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+        }
+
+        .toast {
+            position: absolute;
+            top: -28px;
+            left: 12px;
+            background: var(--neon);
+            color: #000;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .strength {
+            margin-bottom: 18px;
+        }
+
+        .strength-bar {
+            height: 10px;
+            background: #1b1b1b;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .strength-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            color: var(--muted);
+        }
+
+        .crack-time {
+            margin-top: 6px;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .controls {
+            display: grid;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .panel {
+            display: none;
+            background: var(--panel);
+            border: 1px solid rgba(0, 255, 65, 0.15);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .control-row {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .control-row input[type="range"] {
+            accent-color: var(--neon);
+        }
+
+        .control-row input[type="text"] {
+            background: #050505;
+            border: 1px solid rgba(0, 255, 65, 0.2);
+            color: var(--text);
+            padding: 8px 10px;
+            border-radius: 8px;
+        }
+
+        .toggle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .toggle-card {
+            background: var(--panel-soft);
+            border: 1px solid rgba(0, 255, 65, 0.12);
+            border-radius: 10px;
+            padding: 12px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .toggle-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .toggle-preview {
+            color: var(--muted);
+            font-size: 0.75rem;
+        }
+
+        .toggle-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 12px;
+            background: var(--panel-soft);
+            border: 1px solid rgba(0, 255, 65, 0.12);
+            border-radius: 10px;
+        }
+
+        .toggle-sub {
+            color: var(--muted);
+            font-size: 0.7rem;
+            margin-top: 4px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 22px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #2a2a2a;
+            transition: 0.2s;
+            border-radius: 999px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            top: 3px;
+            background-color: #f2f2f2;
+            transition: 0.2s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: rgba(0, 255, 65, 0.7);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+            background-color: #050505;
+        }
+
+        .bulk-list,
+        .history-list {
+            display: grid;
+            gap: 10px;
+            max-height: 220px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .bulk-item,
+        .history-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            align-items: center;
+            padding: 10px 12px;
+            background: #0b0b0b;
+            border: 1px solid rgba(0, 255, 65, 0.12);
+            border-radius: 10px;
+        }
+
+        .mini-btn {
+            background: rgba(0, 255, 65, 0.12);
+            border: 1px solid rgba(0, 255, 65, 0.5);
+            color: var(--neon);
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+        }
+
+        .history-meta {
+            color: var(--muted);
+            font-size: 0.7rem;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: var(--neon);
+            color: #000;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .generate-btn:hover {
+            background: #00e63b;
+        }
+
+        .generate-btn:active {
+            transform: scale(0.99);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 720px) {
+            .card {
+                padding: 20px;
+            }
+            .control-row {
+                grid-template-columns: 1fr;
+            }
+            .display-actions {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="title">PASSWORD GENERATOR</div>
+            <div class="subtitle">RANDOM | PASSPHRASE | BULK | HISTORY</div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="random">RANDOM</button>
+            <button class="tab" data-tab="passphrase">PASSPHRASE</button>
+            <button class="tab" data-tab="bulk">BULK</button>
+            <button class="tab" data-tab="history">HISTORY</button>
+        </div>
+
+        <div class="display">
+            <div class="password-box" id="passwordBox">
+                <div class="password-text" id="passwordText">Initializing...</div>
+                <div class="display-actions">
+                    <button class="icon-btn" id="copyBtn" title="Copy">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                            <rect x="9" y="9" width="10" height="10" rx="2"></rect>
+                            <rect x="5" y="5" width="10" height="10" rx="2"></rect>
+                        </svg>
+                    </button>
+                    <button class="icon-btn" id="refreshBtn" title="Refresh">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                            <path d="M20 12a8 8 0 1 1-2.34-5.66"></path>
+                            <polyline points="20 4 20 10 14 10"></polyline>
+                        </svg>
+                    </button>
+                </div>
+                <div class="toast" id="toast">COPIED!</div>
+            </div>
+        </div>
+
+        <div class="strength">
+            <div class="strength-bar">
+                <div class="strength-fill" id="strengthBar"></div>
+            </div>
+            <div class="strength-meta">
+                <span id="entropyText">0 bits of entropy</span>
+                <span id="strengthText">WEAK</span>
+            </div>
+            <div class="crack-time" id="crackTime">CRACK TIME AT 1T/S: INSTANT</div>
+        </div>
+
+        <div class="controls">
+            <div class="panel active" data-panel="random">
+                <div class="control-row">
+                    <label for="lengthSlider">Length</label>
+                    <input type="range" id="lengthSlider" min="4" max="128" value="16">
+                    <span id="lengthVal">16</span>
+                </div>
+            </div>
+
+            <div class="panel" data-panel="passphrase">
+                <div class="control-row">
+                    <label for="wordSlider">Words</label>
+                    <input type="range" id="wordSlider" min="2" max="8" value="4">
+                    <span id="wordVal">4</span>
+                </div>
+                <div class="control-row">
+                    <label for="separatorInput">Separator</label>
+                    <input type="text" id="separatorInput" value="-">
+                    <span></span>
+                </div>
+                <div class="toggle-line">
+                    <div>
+                        <div class="toggle-label">APPEND NUMBER</div>
+                        <div class="toggle-sub">0-99 suffix</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="appendNumberToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="panel" data-panel="bulk">
+                <div class="control-row">
+                    <label for="countSlider">Count</label>
+                    <input type="range" id="countSlider" min="2" max="20" value="10">
+                    <span id="countVal">10</span>
+                </div>
+                <div class="control-row">
+                    <label for="bulkLengthSlider">Length</label>
+                    <input type="range" id="bulkLengthSlider" min="4" max="128" value="16">
+                    <span id="bulkLengthVal">16</span>
+                </div>
+                <div class="bulk-list" id="bulkList"></div>
+            </div>
+
+            <div class="panel" data-panel="history">
+                <div class="history-list" id="historyList"></div>
+            </div>
+
+            <div class="char-controls" id="charControls">
+                <div class="toggle-grid">
+                    <div class="toggle-card">
+                        <div class="toggle-head">
+                            <span>UPPERCASE</span>
+                            <label class="switch">
+                                <input type="checkbox" id="upperToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-preview">A B C ... Z</div>
+                    </div>
+                    <div class="toggle-card">
+                        <div class="toggle-head">
+                            <span>LOWERCASE</span>
+                            <label class="switch">
+                                <input type="checkbox" id="lowerToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-preview">a b c ... z</div>
+                    </div>
+                    <div class="toggle-card">
+                        <div class="toggle-head">
+                            <span>NUMBERS</span>
+                            <label class="switch">
+                                <input type="checkbox" id="numberToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-preview">0 1 2 ... 9</div>
+                    </div>
+                    <div class="toggle-card">
+                        <div class="toggle-head">
+                            <span>SPECIAL</span>
+                            <label class="switch">
+                                <input type="checkbox" id="specialToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-preview">! @ # $ % ^</div>
+                    </div>
+                </div>
+                <div class="toggle-line" style="margin-top: 12px;">
+                    <div>
+                        <div class="toggle-label">EXCLUDE AMBIGUOUS</div>
+                        <div class="toggle-sub">0 O l 1 I</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="ambiguousToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <button class="generate-btn" id="generateBtn">GENERATE</button>
+    </div>
+
+    <script>
+        const API_BASE = "http://localhost:18080";
+        const state = {
+            mode: "random",
+            currentPassword: "",
+            history: []
+        };
+
+        const tabs = document.querySelectorAll(".tab");
+        const panels = document.querySelectorAll(".panel");
+        const passwordBox = document.getElementById("passwordBox");
+        const passwordText = document.getElementById("passwordText");
+        const copyBtn = document.getElementById("copyBtn");
+        const refreshBtn = document.getElementById("refreshBtn");
+        const toast = document.getElementById("toast");
+        const strengthBar = document.getElementById("strengthBar");
+        const strengthText = document.getElementById("strengthText");
+        const entropyText = document.getElementById("entropyText");
+        const crackTime = document.getElementById("crackTime");
+        const generateBtn = document.getElementById("generateBtn");
+        const charControls = document.getElementById("charControls");
+
+        const lengthSlider = document.getElementById("lengthSlider");
+        const lengthVal = document.getElementById("lengthVal");
+        const bulkLengthSlider = document.getElementById("bulkLengthSlider");
+        const bulkLengthVal = document.getElementById("bulkLengthVal");
+        const countSlider = document.getElementById("countSlider");
+        const countVal = document.getElementById("countVal");
+        const wordSlider = document.getElementById("wordSlider");
+        const wordVal = document.getElementById("wordVal");
+        const separatorInput = document.getElementById("separatorInput");
+        const appendNumberToggle = document.getElementById("appendNumberToggle");
+
+        const upperToggle = document.getElementById("upperToggle");
+        const lowerToggle = document.getElementById("lowerToggle");
+        const numberToggle = document.getElementById("numberToggle");
+        const specialToggle = document.getElementById("specialToggle");
+        const ambiguousToggle = document.getElementById("ambiguousToggle");
+
+        const bulkList = document.getElementById("bulkList");
+        const historyList = document.getElementById("historyList");
+
+        function setMode(mode) {
+            state.mode = mode;
+            tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.tab === mode));
+            panels.forEach(panel => panel.classList.toggle("active", panel.dataset.panel === mode));
+
+            const showCharControls = mode === "random" || mode === "bulk";
+            charControls.classList.toggle("hidden", !showCharControls);
+            generateBtn.classList.toggle("hidden", mode === "history");
+
+            if (mode === "history") {
+                renderHistory();
+                return;
+            }
+            generateCurrent();
+        }
+
+        function updateSliderDisplay(slider, label) {
+            label.textContent = slider.value;
+        }
+
+        function handleToggleChange(changed) {
+            if (![upperToggle, lowerToggle, numberToggle, specialToggle].some(t => t.checked)) {
+                changed.checked = true;
+            }
+            if (state.mode === "random" || state.mode === "bulk") {
+                generateCurrent();
+            }
+        }
+
+        function triggerScramble() {
+            passwordBox.classList.add("scramble");
+            setTimeout(() => passwordBox.classList.remove("scramble"), 200);
+        }
+
+        function showToast() {
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 1400);
+        }
+
+        function showError(message) {
+            passwordBox.classList.add("error");
+            passwordText.textContent = message;
+            state.currentPassword = "";
+            updateStrength(0, "WEAK", "instant");
+        }
+
+        function clearError() {
+            passwordBox.classList.remove("error");
+        }
+
+        function renderPassword(password) {
+            const html = Array.from(password).map(char => {
+                const cls = classifyChar(char);
+                return `<span class="char ${cls}">${escapeHtml(char)}</span>`;
+            }).join("");
+            passwordText.innerHTML = html || "";
+            state.currentPassword = password;
+        }
+
+        function classifyChar(char) {
+            if (/[A-Z]/.test(char)) return "upper";
+            if (/[a-z]/.test(char)) return "lower";
+            if (/[0-9]/.test(char)) return "number";
+            return "special";
+        }
+
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function updateStrength(entropy, strength, crack) {
+            const map = {
+                "WEAK": { width: "25%", color: "var(--weak)" },
+                "MEDIUM": { width: "50%", color: "var(--medium)" },
+                "STRONG": { width: "75%", color: "var(--strong)" },
+                "VERY STRONG": { width: "100%", color: "var(--very-strong)" }
+            };
+
+            const entry = map[strength] || map["WEAK"];
+            strengthBar.style.width = entry.width;
+            strengthBar.style.backgroundColor = entry.color;
+            strengthBar.style.boxShadow = `0 0 12px ${entry.color}`;
+            strengthText.textContent = strength;
+            strengthText.style.color = entry.color;
+            entropyText.textContent = `${entropy} bits of entropy`;
+            crackTime.textContent = `CRACK TIME AT 1T/S: ${crack}`;
+        }
+
+        function crackTimeFromEntropy(entropy) {
+            if (entropy <= 0) return "instant";
+            const guesses = Math.pow(2, entropy);
+            let seconds = guesses / 1_000_000_000_000;
+            if (seconds < 1) return "less than a second";
+            const units = [
+                { label: "second", value: 60 },
+                { label: "minute", value: 60 },
+                { label: "hour", value: 24 },
+                { label: "day", value: 365 },
+                { label: "year", value: 100 },
+                { label: "century", value: 10 },
+                { label: "millennium", value: Infinity }
+            ];
+            let unitLabel = "second";
+            for (const unit of units) {
+                if (seconds < unit.value || unit.value === Infinity) {
+                    unitLabel = unit.label;
+                    break;
+                }
+                seconds = seconds / unit.value;
+            }
+            const rounded = Math.max(1, Math.round(seconds));
+            return `${rounded} ${unitLabel}${rounded === 1 ? "" : "s"}`;
+        }
+
+        async function generateCurrent() {
+            clearError();
+            if (state.mode === "random") {
+                await generateRandom();
+            } else if (state.mode === "passphrase") {
+                await generatePassphrase();
+            } else if (state.mode === "bulk") {
+                await generateBulk();
+            }
+        }
+
+        async function generateRandom() {
+            const length = Number(lengthSlider.value);
+            const params = new URLSearchParams({
+                length: length.toString(),
+                uppercase: upperToggle.checked,
+                lowercase: lowerToggle.checked,
+                numbers: numberToggle.checked,
+                special: specialToggle.checked,
+                excludeAmbiguous: ambiguousToggle.checked
+            });
+
+            try {
+                const response = await fetch(`${API_BASE}/api/generate?${params.toString()}`);
+                const data = await response.json();
+                if (!response.ok) {
+                    showError(data.error || "API Error");
+                    return;
+                }
+                renderPassword(data.password);
+                triggerScramble();
+                const crack = crackTimeFromEntropy(data.entropy);
+                updateStrength(data.entropy, data.strength, crack);
+                addHistory(data.password);
+            } catch (err) {
+                showError("Could not connect to backend");
+            }
+        }
+
+        async function generatePassphrase() {
+            const params = new URLSearchParams({
+                words: wordSlider.value,
+                separator: separatorInput.value || "-",
+                appendNumber: appendNumberToggle.checked
+            });
+
+            try {
+                const response = await fetch(`${API_BASE}/api/passphrase?${params.toString()}`);
+                const data = await response.json();
+                if (!response.ok) {
+                    showError(data.error || "API Error");
+                    return;
+                }
+                renderPassword(data.password);
+                triggerScramble();
+                addHistory(data.password);
+                await analyzePassword(data.password);
+            } catch (err) {
+                showError("Could not connect to backend");
+            }
+        }
+
+        async function generateBulk() {
+            const params = new URLSearchParams({
+                count: countSlider.value,
+                length: bulkLengthSlider.value,
+                uppercase: upperToggle.checked,
+                lowercase: lowerToggle.checked,
+                numbers: numberToggle.checked,
+                special: specialToggle.checked,
+                excludeAmbiguous: ambiguousToggle.checked
+            });
+
+            try {
+                const response = await fetch(`${API_BASE}/api/bulk?${params.toString()}`);
+                const data = await response.json();
+                if (!response.ok) {
+                    showError(data.error || "API Error");
+                    bulkList.innerHTML = "";
+                    return;
+                }
+                renderBulkList(data.passwords || []);
+                const first = (data.passwords || [])[0] || "";
+                if (first) {
+                    renderPassword(first);
+                    triggerScramble();
+                    await analyzePassword(first);
+                }
+                (data.passwords || []).forEach(pwd => addHistory(pwd));
+            } catch (err) {
+                showError("Could not connect to backend");
+            }
+        }
+
+        async function analyzePassword(password) {
+            try {
+                const response = await fetch(`${API_BASE}/api/analyze`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ password })
+                });
+                const data = await response.json();
+                if (!response.ok) {
+                    return;
+                }
+                updateStrength(data.entropy, data.strength, data.crackTime);
+            } catch (err) {
+                updateStrength(0, "WEAK", "instant");
+            }
+        }
+
+        function renderBulkList(passwords) {
+            if (!passwords.length) {
+                bulkList.innerHTML = "";
+                return;
+            }
+            bulkList.innerHTML = "";
+            passwords.forEach((pwd) => {
+                const item = document.createElement("div");
+                item.className = "bulk-item";
+                const text = document.createElement("div");
+                text.textContent = pwd;
+                const btn = document.createElement("button");
+                btn.className = "mini-btn";
+                btn.textContent = "COPY";
+                btn.addEventListener("click", (event) => {
+                    event.stopPropagation();
+                    copyToClipboard(pwd, btn);
+                });
+                item.appendChild(text);
+                item.appendChild(btn);
+                bulkList.appendChild(item);
+            });
+        }
+
+        function renderHistory() {
+            historyList.innerHTML = "";
+            if (!state.history.length) {
+                const empty = document.createElement("div");
+                empty.className = "history-item";
+                empty.textContent = "No history yet.";
+                historyList.appendChild(empty);
+                return;
+            }
+            state.history.forEach(entry => {
+                const item = document.createElement("div");
+                item.className = "history-item";
+                const text = document.createElement("div");
+                const truncated = entry.password.length > 18
+                    ? `${entry.password.slice(0, 18)}...`
+                    : entry.password;
+                text.innerHTML = `<div>${escapeHtml(truncated)}</div><div class="history-meta">${entry.time}</div>`;
+                const btn = document.createElement("button");
+                btn.className = "mini-btn";
+                btn.textContent = "COPY";
+                btn.addEventListener("click", () => copyToClipboard(entry.password, btn));
+                item.appendChild(text);
+                item.appendChild(btn);
+                historyList.appendChild(item);
+            });
+        }
+
+        function addHistory(password) {
+            if (!password) return;
+            const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            state.history.unshift({ password, time });
+            state.history = state.history.slice(0, 10);
+            if (state.mode === "history") {
+                renderHistory();
+            }
+        }
+
+        function copyToClipboard(text, button) {
+            if (!text) return;
+            navigator.clipboard.writeText(text).then(() => {
+                if (button) {
+                    const original = button.textContent;
+                    button.textContent = "COPIED";
+                    setTimeout(() => (button.textContent = original), 1200);
+                }
+                showToast();
+            });
+        }
+
+        tabs.forEach(tab => tab.addEventListener("click", () => setMode(tab.dataset.tab)));
+        generateBtn.addEventListener("click", generateCurrent);
+        passwordBox.addEventListener("click", () => copyToClipboard(state.currentPassword));
+        copyBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            copyToClipboard(state.currentPassword);
+        });
+        refreshBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            generateCurrent();
+        });
+
+        lengthSlider.addEventListener("input", () => {
+            updateSliderDisplay(lengthSlider, lengthVal);
+            bulkLengthSlider.value = lengthSlider.value;
+            updateSliderDisplay(bulkLengthSlider, bulkLengthVal);
+            if (state.mode === "random") generateCurrent();
+        });
+
+        bulkLengthSlider.addEventListener("input", () => {
+            updateSliderDisplay(bulkLengthSlider, bulkLengthVal);
+            lengthSlider.value = bulkLengthSlider.value;
+            updateSliderDisplay(lengthSlider, lengthVal);
+            if (state.mode === "bulk") generateCurrent();
+        });
+
+        countSlider.addEventListener("input", () => {
+            updateSliderDisplay(countSlider, countVal);
+            if (state.mode === "bulk") generateCurrent();
+        });
+
+        wordSlider.addEventListener("input", () => {
+            updateSliderDisplay(wordSlider, wordVal);
+            if (state.mode === "passphrase") generateCurrent();
+        });
+
+        separatorInput.addEventListener("input", () => {
+            if (state.mode === "passphrase") generateCurrent();
+        });
+
+        appendNumberToggle.addEventListener("change", () => {
+            if (state.mode === "passphrase") generateCurrent();
+        });
+
+        upperToggle.addEventListener("change", () => handleToggleChange(upperToggle));
+        lowerToggle.addEventListener("change", () => handleToggleChange(lowerToggle));
+        numberToggle.addEventListener("change", () => handleToggleChange(numberToggle));
+        specialToggle.addEventListener("change", () => handleToggleChange(specialToggle));
+        ambiguousToggle.addEventListener("change", () => {
+            if (state.mode === "random" || state.mode === "bulk") generateCurrent();
+        });
+
+        updateSliderDisplay(lengthSlider, lengthVal);
+        updateSliderDisplay(bulkLengthSlider, bulkLengthVal);
+        updateSliderDisplay(countSlider, countVal);
+        updateSliderDisplay(wordSlider, wordVal);
+        setMode("random");
+    </script>
+</body>
+</html>

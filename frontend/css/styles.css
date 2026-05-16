@@ -1,0 +1,703 @@
+:root {
+    --neon: #00ff41;
+    --bg: #000000;
+    --card: #060f06;
+    --border: #00ff4133;
+    --text: #ffffff;
+    --muted: #ffffff66;
+    --muted-strong: #ffffff33;
+    --success: #00cc33;
+    --error: #ff4444;
+    --weak: #e53935;
+    --medium: #fb8c00;
+    --strong: #43a047;
+    --unbreakable: #00ff41;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "JetBrains Mono", monospace;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ck-page {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.ck-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.matrix-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.13;
+}
+
+.hex-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.15;
+}
+
+.scan-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon), transparent);
+    opacity: 0.4;
+    animation: scan-line 4s linear infinite;
+    z-index: 2;
+}
+
+@keyframes scan-line {
+    from { top: -2px; }
+    to { top: 100%; }
+}
+
+.ck-content {
+    position: relative;
+    z-index: 5;
+    width: min(1120px, 94vw);
+    margin: 0 auto;
+    padding: 24px 0 48px;
+}
+
+.ck-navbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 16px 0 18px;
+    border-bottom: 1px solid #00ff4122;
+    gap: 16px;
+}
+
+.ck-logo {
+    font-family: "Orbitron", sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--neon);
+    text-shadow: 0 0 20px #00ff4166;
+}
+
+.ck-logo-key {
+    color: #ffffff;
+}
+
+.ck-nav {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #00ff4188;
+}
+
+.ck-nav a:hover {
+    color: var(--neon);
+}
+
+.ck-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-family: "Orbitron", sans-serif;
+    cursor: pointer;
+    transition: 0.2s ease;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--neon);
+}
+
+.ck-button-outline {
+    border-color: #00ff4155;
+    background: #00ff4115;
+}
+
+.ck-button-outline:hover {
+    background: #00ff4130;
+}
+
+.ck-button-primary {
+    background: var(--neon);
+    color: #000000;
+    border-color: var(--neon);
+}
+
+.ck-button-primary:hover {
+    background: #00e63b;
+    transform: translateY(-1px);
+}
+
+.ck-button-ghost {
+    border-color: #00ff4155;
+}
+
+.ck-button-ghost:hover {
+    background: #00ff4110;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.ck-hero {
+    text-align: center;
+    padding: 60px 0 20px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: #00ff4115;
+    border: 1px solid #00ff4133;
+    color: #00ff4199;
+    margin-bottom: 18px;
+}
+
+.hero-title {
+    font-family: "Orbitron", sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero-title .accent {
+    color: var(--neon);
+    text-shadow: 0 0 30px #00ff4199;
+}
+
+.hero-subtext {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 24px;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 700px;
+    margin: 0 auto 28px;
+}
+
+.feature-card {
+    background: #0a0a0a;
+    border: 1px solid #00ff4122;
+    border-radius: 10px;
+    padding: 16px;
+    transition: 0.2s ease;
+}
+
+.feature-card:hover {
+    border-color: #00ff4166;
+}
+
+.feature-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--neon);
+    margin-bottom: 10px;
+}
+
+.feature-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.feature-desc {
+    font-size: 10px;
+    color: #ffffff44;
+    line-height: 1.4;
+}
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 700px;
+    margin: 0 auto 16px;
+    text-align: center;
+}
+
+.stat-value {
+    font-family: "Orbitron", sans-serif;
+    font-size: 28px;
+    color: var(--neon);
+}
+
+.stat-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted-strong);
+}
+
+.terminal-line {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #00ff4144;
+    text-align: center;
+    margin: 18px auto 28px;
+}
+
+.blink {
+    animation: blink 1.2s step-end infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.how-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.how-title {
+    font-family: "Orbitron", sans-serif;
+    font-size: 22px;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.step-card {
+    background: transparent;
+    border: 1px solid #00ff4122;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: left;
+}
+
+.step-number {
+    font-family: "Orbitron", sans-serif;
+    font-size: 48px;
+    color: #00ff4115;
+}
+
+.step-title {
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--neon);
+    margin: 6px 0 6px;
+    text-transform: uppercase;
+}
+
+.step-desc {
+    font-size: 11px;
+    color: #ffffff55;
+    line-height: 1.4;
+}
+
+.cta-section {
+    margin: 32px auto 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.cta-card {
+    background: var(--card);
+    border: 1px solid #00ff4133;
+    border-radius: 14px;
+    padding: 40px;
+    max-width: 520px;
+    text-align: center;
+}
+
+.cta-title {
+    font-family: "Orbitron", sans-serif;
+    font-size: 18px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.cta-subtext {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.ck-footer {
+    border-top: 1px solid #00ff4115;
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ffffff22;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid #00ff4133;
+    border-radius: 14px;
+    padding: 36px;
+    width: min(420px, 94vw);
+    box-shadow: 0 0 24px rgba(0, 255, 65, 0.12);
+}
+
+.auth-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon), transparent);
+}
+
+.back-link {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #00ff4155;
+    text-transform: uppercase;
+}
+
+.section-label {
+    position: relative;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #00ff4166;
+    margin-top: 24px;
+    text-transform: uppercase;
+    padding-left: 24px;
+}
+
+.section-label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 20px;
+    height: 1px;
+    background: #00ff4166;
+}
+
+.auth-title {
+    font-family: "Orbitron", sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.auth-subtext {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ffffff44;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.field-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    color: #ffffff99;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    background: #0a1a0a;
+    border: 1px solid #00ff4133;
+    border-radius: 6px;
+    padding: 10px 12px;
+    color: var(--neon);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #00ff4199;
+}
+
+input::placeholder {
+    color: #00ff4133;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.toggle-visibility {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #00ff4199;
+    cursor: pointer;
+}
+
+.toggle-visibility svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #00ff41;
+    margin-bottom: 16px;
+}
+
+.checkbox-row input {
+    display: none;
+}
+
+.checkbox-box {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #00ff4155;
+    border-radius: 3px;
+    display: inline-block;
+    position: relative;
+}
+
+.checkbox-row input:checked + .checkbox-box {
+    background: var(--neon);
+    box-shadow: 0 0 6px rgba(0, 255, 65, 0.6);
+}
+
+.checkbox-row input:checked + .checkbox-box::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 6px;
+    height: 6px;
+    background: #000000;
+}
+
+.error-text {
+    color: var(--error);
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 6px;
+    text-transform: uppercase;
+}
+
+.field-error {
+    border-color: var(--error);
+    color: var(--error);
+}
+
+.divider {
+    text-align: center;
+    margin: 16px 0;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ffffff44;
+}
+
+.oauth-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.oauth-btn {
+    background: #0a1a0a;
+    border: 1px solid #00ff4122;
+    color: #ffffff55;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.oauth-btn:hover {
+    border-color: #00ff4155;
+}
+
+.switch-link {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #00ff4199;
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+.badge-line {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #00ff4144;
+    text-transform: uppercase;
+}
+
+.strength-meter {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.strength-segment {
+    flex: 1;
+    height: 3px;
+    background: #00ff4122;
+    border-radius: 2px;
+}
+
+.strength-label {
+    text-align: right;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #ffffff44;
+    margin-top: 6px;
+}
+
+.match-message {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 6px;
+}
+
+.match-ok {
+    color: var(--success);
+}
+
+.match-bad {
+    color: var(--error);
+}
+
+.ck-button.success {
+    background: var(--success);
+    border-color: var(--success);
+    color: #000000;
+}
+
+.ck-button.loading {
+    opacity: 0.85;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00ff4133;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00ff4166;
+}
+
+@media (max-width: 900px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-row {
+        grid-template-columns: 1fr;
+    }
+
+    .ck-navbar {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .ck-nav {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 640px) {
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}

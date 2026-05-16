@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherKey | Sign Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="ck-page">
+    <div class="ck-bg">
+        <canvas id="matrix-canvas" class="matrix-canvas"></canvas>
+        <div id="hex-grid" class="hex-grid"></div>
+        <div class="scan-line"></div>
+    </div>
+
+    <main class="ck-content auth-container">
+        <div class="auth-card">
+            <div class="auth-accent"></div>
+            <a class="back-link" href="index.html"><- BACK</a>
+            <div class="section-label">NEW OPERATIVE</div>
+            <h1 class="auth-title">CREATE VAULT</h1>
+            <div class="auth-subtext">INITIALIZE YOUR SECURE VAULT</div>
+
+            <div class="form-group">
+                <label class="field-label" for="agentName">AGENT NAME</label>
+                <input type="text" id="agentName" placeholder="Cipher Operative">
+                <div class="error-text" id="agentNameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="field-label" for="signupEmail">EMAIL ADDRESS</label>
+                <input type="email" id="signupEmail" placeholder="agent@cipherkey.io">
+                <div class="error-text" id="signupEmailError"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="field-label" for="signupPassword">MASTER PASSWORD</label>
+                <div class="input-wrap">
+                    <input type="password" id="signupPassword" placeholder="************">
+                    <button type="button" class="toggle-visibility" data-target="signupPassword" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="strength-meter">
+                    <div class="strength-segment"></div>
+                    <div class="strength-segment"></div>
+                    <div class="strength-segment"></div>
+                    <div class="strength-segment"></div>
+                </div>
+                <div class="strength-label" id="strengthLabel">WEAK</div>
+                <div class="error-text" id="signupPasswordError"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="field-label" for="signupConfirm">CONFIRM PASSWORD</label>
+                <div class="input-wrap">
+                    <input type="password" id="signupConfirm" placeholder="************">
+                    <button type="button" class="toggle-visibility" data-target="signupConfirm" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="match-message" id="passwordMatch"></div>
+                <div class="error-text" id="signupConfirmError"></div>
+            </div>
+
+            <label class="checkbox-row">
+                <input type="checkbox" id="termsToggle">
+                <span class="checkbox-box"></span>
+                <span class="checkbox-text">I ACCEPT THE SECURITY PROTOCOLS</span>
+            </label>
+            <div class="error-text" id="termsError"></div>
+
+            <button type="button" class="ck-button ck-button-primary full-width" id="signupBtn">CREATE VAULT -></button>
+
+            <div class="switch-link">
+                <a href="signin.html">ALREADY HAVE A VAULT? SIGN IN</a>
+            </div>
+
+            <div class="badge-line">SHIELD END-TO-END ENCRYPTED</div>
+        </div>
+    </main>
+
+    <script src="js/matrix.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

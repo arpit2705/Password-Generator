@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherKey | Sign In</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="ck-page">
+    <div class="ck-bg">
+        <canvas id="matrix-canvas" class="matrix-canvas"></canvas>
+        <div id="hex-grid" class="hex-grid"></div>
+        <div class="scan-line"></div>
+    </div>
+
+    <main class="ck-content auth-container">
+        <div class="auth-card">
+            <div class="auth-accent"></div>
+            <a class="back-link" href="index.html"><- BACK</a>
+            <div class="section-label">SECURE ACCESS</div>
+            <h1 class="auth-title">SIGN IN</h1>
+            <div class="auth-subtext">ACCESS YOUR SECURE VAULT</div>
+
+            <div class="form-group">
+                <label class="field-label" for="signinEmail">EMAIL ADDRESS</label>
+                <input type="email" id="signinEmail" placeholder="agent@cipherkey.io">
+                <div class="error-text" id="signinEmailError"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="field-label" for="signinPassword">MASTER PASSWORD</label>
+                <div class="input-wrap">
+                    <input type="password" id="signinPassword" placeholder="************">
+                    <button type="button" class="toggle-visibility" data-target="signinPassword" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="error-text" id="signinPasswordError"></div>
+            </div>
+
+            <label class="checkbox-row">
+                <input type="checkbox" id="rememberToggle">
+                <span class="checkbox-box"></span>
+                <span class="checkbox-text">REMEMBER THIS TERMINAL</span>
+            </label>
+
+            <button type="button" class="ck-button ck-button-primary full-width" id="signinBtn">AUTHENTICATE -></button>
+
+            <div class="divider">- OR -</div>
+
+            <div class="oauth-row">
+                <button class="oauth-btn">G GOOGLE</button>
+                <button class="oauth-btn">GH GITHUB</button>
+            </div>
+
+            <div class="switch-link">
+                <a href="signup.html">NO VAULT YET? CREATE ONE</a>
+            </div>
+
+            <div class="badge-line">LOCK 256-BIT ENCRYPTED CONNECTION</div>
+        </div>
+    </main>
+
+    <script src="js/matrix.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

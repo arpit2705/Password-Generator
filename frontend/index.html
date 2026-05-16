@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherKey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="ck-page">
+    <div class="ck-bg">
+        <canvas id="matrix-canvas" class="matrix-canvas"></canvas>
+        <div id="hex-grid" class="hex-grid"></div>
+        <div class="scan-line"></div>
+    </div>
+
+    <div class="ck-content">
+        <nav class="ck-navbar">
+            <div class="ck-logo">CIPHER <span class="ck-logo-key">KEY</span></div>
+            <div class="ck-nav">
+                <a href="#features">FEATURES</a>
+                <a href="#docs">DOCS</a>
+                <a href="#security">SECURITY</a>
+            </div>
+            <a class="ck-button ck-button-outline" href="signin.html">ACCESS TERMINAL</a>
+        </nav>
+
+        <section class="ck-hero">
+            <div class="hero-badge">MILITARY-GRADE ENCRYPTION</div>
+            <div class="hero-title">
+                <div>GENERATE</div>
+                <div class="accent">UNBREAKABLE</div>
+                <div>PASSWORDS</div>
+            </div>
+            <p class="hero-subtext">
+                CipherKey builds cryptographically secure passwords using Java SecureRandom,
+                entropy scoring, and zero-knowledge generation.
+            </p>
+            <div class="hero-actions">
+                <a class="ck-button ck-button-primary" href="signup.html">START FOR FREE</a>
+                <a class="ck-button ck-button-ghost" href="app.html">VIEW DOCS</a>
+            </div>
+        </section>
+
+        <section class="feature-grid" id="features">
+            <div class="feature-card">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z"></path>
+                    <path d="M9 12h6"></path>
+                    <path d="M10 14v2h4v-2"></path>
+                </svg>
+                <div class="feature-title">CRYPTOGRAPHIC</div>
+                <div class="feature-desc">Java SecureRandom, not Math.random()</div>
+            </div>
+            <div class="feature-card">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M4 19V8"></path>
+                    <path d="M10 19V5"></path>
+                    <path d="M16 19v-6"></path>
+                    <path d="M22 19V9"></path>
+                </svg>
+                <div class="feature-title">ENTROPY SCORE</div>
+                <div class="feature-desc">Real bits of entropy plus crack time</div>
+            </div>
+            <div class="feature-card">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+                    <path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path>
+                    <path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path>
+                </svg>
+                <div class="feature-title">BULK GENERATE</div>
+                <div class="feature-desc">Up to 50 passwords per request</div>
+            </div>
+            <div class="feature-card">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 3"></path>
+                </svg>
+                <div class="feature-title">PASSWORD HISTORY</div>
+                <div class="feature-desc">Last 10 generated, always available</div>
+            </div>
+            <div class="feature-card">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M21 12a9 9 0 1 1-2.6-6.4"></path>
+                    <path d="M21 3v6h-6"></path>
+                </svg>
+                <div class="feature-title">PASSPHRASE MODE</div>
+                <div class="feature-desc">Word-based memorable passwords</div>
+            </div>
+            <div class="feature-card">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M7 10l5-5 5 5"></path>
+                    <path d="M12 5v14"></path>
+                    <circle cx="12" cy="19" r="2"></circle>
+                </svg>
+                <div class="feature-title">ZERO KNOWLEDGE</div>
+                <div class="feature-desc">Nothing stored server-side</div>
+            </div>
+        </section>
+
+        <section class="stats-row">
+            <div>
+                <div class="stat-value" id="statCounter">847,291</div>
+                <div class="stat-label">PASSWORDS GENERATED</div>
+            </div>
+            <div>
+                <div class="stat-value">128</div>
+                <div class="stat-label">MAX ENTROPY BITS</div>
+            </div>
+            <div>
+                <div class="stat-value">0ms</div>
+                <div class="stat-label">ZERO STORED DATA</div>
+            </div>
+        </section>
+
+        <div class="terminal-line">> INITIALIZING SECURE SESSION_<span class="blink">_</span></div>
+
+        <section class="how-section" id="docs">
+            <div class="how-title">HOW IT WORKS</div>
+            <div class="steps">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-title">CONFIGURE</div>
+                    <div class="step-desc">Select length, character sets, and ambiguity filtering.</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-title">GENERATE</div>
+                    <div class="step-desc">SecureRandom assembles passwords and entropy is scored.</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-title">COPY AND SECURE</div>
+                    <div class="step-desc">Copy instantly and lock it down across your accounts.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" id="security">
+            <div class="cta-card">
+                <div class="cta-title">READY TO SECURE YOUR ACCOUNTS?</div>
+                <div class="cta-subtext">Create a free CipherKey vault and start generating.</div>
+                <a class="ck-button ck-button-primary" href="signup.html">CREATE FREE ACCOUNT -></a>
+            </div>
+        </section>
+
+        <footer class="ck-footer">
+            <div>CIPHER KEY (c) 2024 CipherKey</div>
+            <div>BUILT WITH JAVA + SPRING BOOT</div>
+        </footer>
+    </div>
+
+    <script src="js/matrix.js"></script>
+    <script>
+        const counterEl = document.getElementById("statCounter");
+        let count = 847291;
+
+        function updateCounter() {
+            const increment = Math.floor(Math.random() * 15) + 5;
+            count += increment;
+            counterEl.textContent = count.toLocaleString("en-US");
+        }
+
+        updateCounter();
+        setInterval(updateCounter, 1200);
+    </script>
+</body>
+</html>
